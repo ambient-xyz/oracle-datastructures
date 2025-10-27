@@ -1,0 +1,14 @@
+cargo-features = ["edition2024"]
+
+[package]
+name = "oracle-datastructures"
+authors = ["Engineering <engineering@ambientcrypto.ai"]
+version = "0.1.0"
+repository = "https://github.com/AmbientCrypto/ambient"
+license = "Proprietary"
+homepage = "https://ambient.xyz"
+edition = "2024"
+
+[dependencies]
+borsh = { version = "0.10.4", default-features = false, features = ["bytes"] }
+anchor-lang = "0.31.1"
