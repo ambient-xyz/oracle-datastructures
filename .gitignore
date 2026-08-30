@@ -1,1 +1,16 @@
-target
+# Anchored so the rule covers the build directory at the repository root rather than every nested
+# directory that happens to be named `target`.
+/target
+.idea
+
+# Secrets and configuration. Kept uniform across the workspace so a token or keypair dropped into a
+# crate directory during debugging cannot be committed by accident.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*-keypair.json
+*_keypair.json
+keypair.json
+id.json
