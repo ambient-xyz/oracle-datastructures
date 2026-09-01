@@ -1,14 +1,25 @@
-cargo-features = ["edition2024"]
-
+# `cargo-features` is accepted only by nightly cargo, and it makes the whole manifest a hard error on
+# stable ("the `cargo-features` key ... is only allowed on the nightly channel"). The 2024 edition has
+# been stable since Rust 1.85, so the gate is no longer needed and only blocks stable builds.
 [package]
 name = "oracle-datastructures"
-authors = ["Engineering <engineering@ambientcrypto.ai"]
+# The closing `>` was missing, which makes the field an unparseable author entry rather than a
+# name/email pair.
+authors = ["Engineering <engineering@ambientcrypto.ai>"]
 version = "0.1.0"
-repository = "https://github.com/AmbientCrypto/ambient"
+# Corrected to the crate's actual origin. `git remote -v` in this repository reports
+# `https://github.com/ambient-xyz/oracle-datastructures.git`; the previous value pointed at a
+# different organisation and a repository that does not contain this crate, so `cargo` metadata,
+# docs.rs links and provenance tooling all resolved to the wrong place.
+repository = "https://github.com/ambient-xyz/oracle-datastructures"
 license = "Proprietary"
 homepage = "https://ambient.xyz"
 edition = "2024"
 
 [dependencies]
-borsh = { version = "0.10.4", default-features = false, features = ["bytes"] }
+# `borsh` was declared but never referenced: this crate derives serialization exclusively through
+# `anchor_lang::{AnchorSerialize, AnchorDeserialize}`. Worse, the pinned 0.10.4 is a different major
+# version than the borsh 1.5.7 that `anchor-lang` resolves to (see `Cargo.lock`), so the graph carried
+# two incompatible borsh copies and any accidental use of the bare `borsh::` path would have produced
+# traits that do not interoperate with Anchor's.
 anchor-lang = "0.31.1"
